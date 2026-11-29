@@ -1,4 +1,8 @@
-# v0.3.1
+# v0.3.2
+
+- Add showcase screenshot to mod description
+
+## v0.3.1
 
 - Fixes bug where you could play the current timed variant of a daily/weekly/event for free without skipping a previously cached level first
 - Fixes recently-minted timed levels check skipping the most recent level
