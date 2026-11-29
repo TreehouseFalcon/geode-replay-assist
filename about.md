@@ -1,6 +1,6 @@
 ## Replay Recall Assist
 
-If you're a stat-grinder who wants to know when recall variants are available for any level you're playing, this mod is for you! Replay Recall Assist adds a button to LevelInfoLayer that, when clicked, will display a list of all recall variants available for the current level.
+If you're a stat-grinder who wants to know when replayable variants are available for any level, this mod is for you! Replay Recall Assist adds a button to LevelInfoLayer that, when clicked, will display a list of all replayable variants available for the current level.
 
 Supported recall variants include:
 
@@ -8,6 +8,10 @@ Supported recall variants include:
 - <cl>Weekly</c>
 - <cd>Event</c>
 - <cr>Gauntlet</c>
+
+### Gallery
+
+![Preview of available recalls menu](https://github.com/treehousefalcon/geode-replay-assist/blob/master/static/showcase.png?raw=true)\
 
 **NOTE**: because of how the All Rated Levels spreadsheet is updated, this mod will not be able to show recall variants for levels that have not been added to the sheet. This may include daily, weekly, and event levels that were released over 9 days prior.
 
