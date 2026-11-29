@@ -11,7 +11,7 @@ Supported recall variants include:
 
 ### Gallery
 
-![Preview of available recalls menu](https://github.com/treehousefalcon/geode-replay-assist/blob/master/static/showcase.png?raw=true)\
+![Preview of available recalls menu](https://github.com/treehousefalcon/geode-replay-assist/blob/master/static/showcase.png?raw=true)
 
 **NOTE**: because of how the All Rated Levels spreadsheet is updated, this mod will not be able to show recall variants for levels that have not been added to the sheet. This may include daily, weekly, and event levels that were released over 9 days prior.
 
