@@ -14,6 +14,7 @@ using namespace geode::prelude;
 class $modify(RecallAssistLevelInfoLayer, LevelInfoLayer) {
     struct Fields {
         bool m_openedFromRecall = false;
+        Ref<AvailableRecallsPopup> m_recallPopupToClose;
         bool m_returnToPreviousLevel = false;
         bool m_leavingRecall = false;
         int m_previousGauntlet = 0;
@@ -96,6 +97,11 @@ class $modify(RecallAssistLevelInfoLayer, LevelInfoLayer) {
         LevelInfoLayer::onEnterTransitionDidFinish();
         updateRecallEntryIcon();
         updateRecallIndicator();
+
+        // Only close the popup from the previous LevelInfoLayer after the entire fade finishes //
+        auto popup = m_fields->m_recallPopupToClose;
+        m_fields->m_recallPopupToClose = nullptr;
+        if (popup) popup->onClose(nullptr);
     }
 
     void updateRecallIndicator() {
@@ -103,7 +109,9 @@ class $modify(RecallAssistLevelInfoLayer, LevelInfoLayer) {
         if (!background) return;
 
         auto indicatorMode = Mod::get()->getSettingValue<std::string>("show-recall-indicator");
-        bool show = indicatorMode == "always" || (indicatorMode == "uncleared" && Utils::hasUncompletedRecalls(m_level));
+        bool showUnclearedIndicator = indicatorMode == "always" || (indicatorMode == "uncleared" && Utils::hasUncompletedRecalls(m_level));
+        bool showChestIndicator = Utils::getFirstUnclaimedRecallChest(m_level).has_value();
+        bool show = showUnclearedIndicator || showChestIndicator;
         if (show && !m_fields->m_recallBadge) {
             auto size = background->getContentSize();
 
@@ -129,10 +137,16 @@ class $modify(RecallAssistLevelInfoLayer, LevelInfoLayer) {
             return !Utils::isRecallVariantCompleted(m_level->m_levelID.value(), option.category, option.timedID);
         });
         auto const& entryIcon = featuredReplayOption != options.end() ? *featuredReplayOption : options.front();
-        auto iconName = Utils::getRecallSpriteName(m_level, entryIcon.category, entryIcon.gauntlet);
+        auto chest = Utils::getFirstUnclaimedRecallChest(m_level);
+        auto iconName = chest
+            ? Utils::getRecallChestSpriteName(chest->category)
+            : Utils::getRecallSpriteName(m_level, entryIcon.category, entryIcon.gauntlet);
         if (iconName == m_fields->m_recallIconName) return;
 
         // Fit and center the visible artwork, excluding trimmed frame margins //
+        if (chest) {
+            CCSpriteFrameCache::sharedSpriteFrameCache()->addSpriteFramesWithFile("GJ_ShopSheet.plist");
+        }
         auto icon = CCSprite::createWithSpriteFrameName(iconName.c_str());
         auto bounds = Utils::getSpriteVisibleBounds(icon);
         auto size = background->getContentSize();
@@ -175,14 +189,22 @@ class $modify(RecallAssistLevelInfoLayer, LevelInfoLayer) {
     }
 };
 
+void rerenderAvailableReplaysButton(LevelInfoLayer* layer) {
+    auto recallLayer = static_cast<RecallAssistLevelInfoLayer*>(layer);
+    recallLayer->updateRecallEntryIcon();
+    recallLayer->updateRecallIndicator();
+}
+
 void markGauntletRecallReturn(LevelInfoLayer* layer, int previousGauntlet) {
     auto recallLayer = static_cast<RecallAssistLevelInfoLayer*>(layer);
     recallLayer->m_fields->m_returnToPreviousLevel = true;
     recallLayer->m_fields->m_previousGauntlet = previousGauntlet;
 }
 
-void markRecallPage(LevelInfoLayer* layer) {
-    static_cast<RecallAssistLevelInfoLayer*>(layer)->m_fields->m_openedFromRecall = true;
+void markRecallPage(LevelInfoLayer* layer, AvailableRecallsPopup* popup) {
+    auto recallLayer = static_cast<RecallAssistLevelInfoLayer*>(layer);
+    recallLayer->m_fields->m_openedFromRecall = true;
+    recallLayer->m_fields->m_recallPopupToClose = popup;
 }
 
 /*

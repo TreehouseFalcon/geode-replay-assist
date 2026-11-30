@@ -11,6 +11,8 @@
 #include <Geode/binding/GJSearchObject.hpp>
 #include <Geode/binding/LevelInfoLayer.hpp>
 #include <Geode/binding/CCSpriteGrayscale.hpp>
+#include <Geode/binding/GJRewardItem.hpp>
+#include <Geode/binding/RewardUnlockLayer.hpp>
 #include <optional>
 #include <algorithm>
 #include <string_view>
@@ -168,6 +170,15 @@ bool AvailableRecallsPopup::init(GJGameLevel* level) {
 
     setTitle("replays available");
 
+    if (auto chest = Utils::getFirstUnclaimedRecallChest(level)) {
+        auto chestSpriteName = Utils::getRecallChestSpriteName(chest->category);
+        auto chestSprite = CCSprite::createWithSpriteFrameName(chestSpriteName.c_str());
+        chestSprite->setScale(0.5f);
+        m_chestButton = CCMenuItemSpriteExtra::create(chestSprite, this, menu_selector(AvailableRecallsPopup::onClaimChest));
+        m_chestButton->setID("claim-recall-chest"_spr);
+        m_buttonMenu->addChildAtPosition(m_chestButton, Anchor::TopRight, {-10.f, -10.f});
+    }
+
     auto body = CCNode::create();
     body->setID("available-recalls-popup"_spr);
     body->setAnchorPoint({0.5f, 0.5f});
@@ -200,9 +211,63 @@ AvailableRecallsPopup* AvailableRecallsPopup::create(GJGameLevel* level) {
     return nullptr;
 }
 
+void AvailableRecallsPopup::onClaimChest(CCObject*) {
+    if (!m_chestButton) return;
+    // Don't allow chest claim while opening another variant //
+    if (m_pendingTimedID != 0 || m_pendingGauntlet || getEventListener("online-recall-search"_spr)) return;
+
+    auto chestRecallOption = Utils::getFirstUnclaimedRecallChest(m_level);
+    if (!chestRecallOption) {
+        m_chestButton->setVisible(false);
+        return;
+    }
+
+    // Open the reward popup //
+    auto stats = GameStatsManager::sharedState();
+    GJRewardItem* reward = nullptr;
+    if (chestRecallOption->category == LevelCategory::Gauntlet) {
+        reward = stats->unlockGauntletChest(static_cast<int>(*chestRecallOption->gauntlet));
+    } else {
+        // Really just Weekly and Event, daily has no chest //
+        auto level = GameLevelManager::sharedState()->getSavedDailyLevel(chestRecallOption->timedID);
+        if (!level && m_level->m_dailyID.value() == chestRecallOption->timedID) level = m_level; // guaranteed fallback in case the current level isn't saved for some reason
+        if (!level) {
+            level = GJGameLevel::create();
+            level->m_levelID = m_level->m_levelID.value();
+            level->m_dailyID = chestRecallOption->timedID;
+            level->m_stars = m_level->m_stars.value();
+        }
+        reward = stats->completedDailyLevel(level);
+    }
+    if (reward) {
+        auto popup = RewardUnlockLayer::create(static_cast<int>(reward->m_rewardType), nullptr);
+        if (popup) {
+            m_rewardPopup = popup;
+            popup->show();
+            popup->showCollectReward(reward);
+        }
+    }
+
+    // Render the next claimable chest button //
+    auto nextChest = Utils::getFirstUnclaimedRecallChest(m_level);
+    m_chestButton->setVisible(nextChest.has_value());
+    if (nextChest) {
+        auto spriteName = Utils::getRecallChestSpriteName(nextChest->category);
+        auto sprite = CCSprite::createWithSpriteFrameName(spriteName.c_str());
+        sprite->setScale(0.5f);
+        m_chestButton->setNormalImage(sprite);
+    }
+    // Render next sprite on the available replays button //
+    auto scene = CCDirector::sharedDirector()->getRunningScene();
+    auto layer = scene ? scene->getChildByType<LevelInfoLayer>(0) : nullptr;
+    if (layer) {
+        rerenderAvailableReplaysButton(layer);
+    }
+}
+
 void AvailableRecallsPopup::onPlayRecall(CCObject* sender) {
-    if (m_pendingTimedID != 0 || m_pendingGauntlet || getEventListener("online-recall-search"_spr) ||
-        (m_unlockPopup && m_unlockPopup->getParent())) return;
+    bool isLoading = m_pendingTimedID != 0 || m_pendingGauntlet || getEventListener("online-recall-search"_spr);
+    if (isLoading) return;
 
     auto button = static_cast<CCMenuItemSpriteExtra*>(sender);
     auto category = static_cast<LevelCategory>(static_cast<CCInteger*>(button->getUserObject())->getValue());
@@ -403,13 +468,12 @@ void AvailableRecallsPopup::openRecall(GJGameLevel* level, std::optional<Gauntle
     }
 
     if (auto layer = scene->getChildByType<LevelInfoLayer>(0)) {
-        markRecallPage(layer);
+        markRecallPage(layer, this);
         if (level->m_gauntletLevel && gauntlet) {
             markGauntletRecallReturn(layer, previousGauntlet);
         }
     }
 
-    onClose(nullptr);
     CCDirector::sharedDirector()->pushScene(CCTransitionFade::create(0.5f, scene));
 }
 

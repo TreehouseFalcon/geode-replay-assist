@@ -18,10 +18,13 @@ namespace Utils {
     };
 
     std::vector<RecallOption> getAvailableRecallOptions(GJGameLevel* level);
+    bool hasClaimableChest(RecallOption const& option);
+    std::optional<RecallOption> getFirstUnclaimedRecallChest(GJGameLevel* level);
 
     std::string getRecallSpriteName(GJGameLevel* sourceLevel, LevelCategory category, std::optional<GauntletType> gauntlet = std::nullopt);
     cocos2d::CCRect getSpriteVisibleBounds(cocos2d::CCSprite* sprite);
     cocos2d::CCSprite* createRecallPlaySprite();
+    std::string getRecallChestSpriteName(LevelCategory category);
 
     bool isRecallVariantCompleted(int levelID, LevelCategory category, int timedID = 0);
     bool hasUncompletedRecalls(GJGameLevel* level);

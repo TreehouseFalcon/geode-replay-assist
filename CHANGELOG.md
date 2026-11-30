@@ -1,4 +1,9 @@
-# v0.3.2
+# v0.4.0
+
+- Adds the ability to claim reward chests from all types of completed replay variants! ([@Krysutek](user:7944593))
+- Fixes quick screen flash when opening a recall variant with a different background color than the current level
+
+## v0.3.2
 
 - Add showcase screenshot to mod description
 

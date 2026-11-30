@@ -39,6 +39,10 @@ namespace Utils {
         return sprite;
     }
 
+    std::string getRecallChestSpriteName(LevelCategory category) {
+        return category == LevelCategory::Gauntlet ? "chest_02_02_001.png" : "chest_03_02_001.png";
+    }
+
     CCRect getSpriteVisibleBounds(CCSprite* sprite) {
         auto const& quad = sprite->getQuad();
         return {quad.bl.vertices.x, quad.bl.vertices.y,
@@ -71,6 +75,64 @@ namespace Utils {
             }
         }
         return options;
+    }
+
+    bool hasClaimableChest(RecallOption const& option) {
+        auto stats = GameStatsManager::sharedState();
+        auto manager = GameLevelManager::sharedState();
+
+        // Weekly or Event //
+        if (option.category == LevelCategory::Weekly || option.category == LevelCategory::Event) {
+            return stats->hasCompletedDailyStars(option.timedID) && !stats->hasCompletedDailyLevel(option.timedID);
+        }
+
+        // Gauntlet //
+        if (option.category == LevelCategory::Gauntlet && option.gauntlet) {
+            int id = static_cast<int>(*option.gauntlet);
+            auto pack = static_cast<GJMapPack*>(manager->m_savedGauntlets->objectForKey(manager->getGauntletKey(id)));
+            bool isValidGauntlet = pack && pack->m_levels && pack->m_levels->count() > 0;
+            bool gauntletRewardExists = stats->getRewardForSpecialChest(stats->getGauntletRewardKey(id));
+            if (!isValidGauntlet || !gauntletRewardExists || stats->isGauntletChestUnlocked(id)) return false;
+
+            for (auto entry : CCArrayExt<CCString*>(pack->m_levels)) {
+                if (!stats->hasCompletedGauntletLevel(entry->intValue())) return false;
+            }
+
+            return true;
+        }
+
+        // Daily levels have no chest //
+        return false;
+    }
+
+    std::optional<RecallOption> getFirstUnclaimedRecallChest(GJGameLevel* level) {
+        if (!level) return std::nullopt;
+
+        // The opened level variant takes precedence over the others //
+        int timedID = level->m_dailyID.value();
+        if (timedID > WEEKLY_TIMED_ID_OFFSET) { // weekly or event
+            RecallOption current{
+                timedID > EVENT_TIMED_ID_OFFSET ? LevelCategory::Event : LevelCategory::Weekly,
+                timedID
+            };
+            if (hasClaimableChest(current)) return current;
+        }
+
+        if (level->m_gauntletLevel) { // gauntlet
+            auto gauntlets = getGauntletsForLevel(level->m_levelID.value());
+            auto currentGauntlet = static_cast<GauntletType>(GameManager::sharedState()->m_currentGauntlet);
+            if (std::ranges::find(gauntlets, currentGauntlet) != gauntlets.end()) {
+                RecallOption option{LevelCategory::Gauntlet, 0, currentGauntlet};
+                if (hasClaimableChest(option)) return option;
+            }
+        }
+
+        // Check other replay variants if opened doesn't have a claimable chest //
+        for (auto const& option : getAvailableRecallOptions(level)) {
+            if (hasClaimableChest(option)) return option;
+        }
+
+        return std::nullopt;
     }
 
     std::string getRecallSpriteName(GJGameLevel* sourceLevel, LevelCategory category, std::optional<GauntletType> gauntlet) {

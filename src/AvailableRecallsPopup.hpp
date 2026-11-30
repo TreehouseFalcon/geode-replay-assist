@@ -8,7 +8,9 @@
 using namespace geode::prelude;
 
 void markGauntletRecallReturn(LevelInfoLayer* layer, int previousGauntlet);
-void markRecallPage(LevelInfoLayer* layer);
+class AvailableRecallsPopup;
+void markRecallPage(LevelInfoLayer* layer, AvailableRecallsPopup* popup);
+void rerenderAvailableReplaysButton(LevelInfoLayer* layer);
 
 class AvailableRecallsPopup : public Popup, public LevelDownloadDelegate {
     protected:
@@ -20,6 +22,8 @@ class AvailableRecallsPopup : public Popup, public LevelDownloadDelegate {
         Ref<FLAlertLayer> m_unlockPopup;
         Ref<CCMenuItemSpriteExtra> m_downloadButton;
         Ref<CCNode> m_downloadSpinner;
+        CCMenuItemSpriteExtra* m_chestButton = nullptr;
+        Ref<FLAlertLayer> m_rewardPopup;
 
         bool init(GJGameLevel* level);
         ~AvailableRecallsPopup() override;
@@ -33,6 +37,7 @@ class AvailableRecallsPopup : public Popup, public LevelDownloadDelegate {
     public:
         static AvailableRecallsPopup* create(GJGameLevel* level);
         void onPlayRecall(CCObject* sender);
+        void onClaimChest(CCObject* sender);
         void onClose(CCObject* sender) override;
         void levelDownloadFinished(GJGameLevel* level) override;
         void levelDownloadFailed(int response) override;
