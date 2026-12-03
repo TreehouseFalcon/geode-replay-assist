@@ -1,4 +1,11 @@
-# v0.4.0
+# v1.0.0
+
+First stable release!
+Please report any bugs to me through **Github Issues** linked on the mod page.
+
+- Update node-ids to 1.24.1
+
+## v0.4.0
 
 - Adds the ability to claim reward chests from all types of completed replay variants! ([@Krysutek](user:7944593))
 - Fixes quick screen flash when opening a recall variant with a different background color than the current level

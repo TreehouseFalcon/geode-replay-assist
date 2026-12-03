@@ -8,7 +8,7 @@
 	},
 	"id": "treehousefalcon.replay-recall-assist",
 	"name": "Replay Recall Assist",
-	"version": "v0.4.0",
+	"version": "v1.0.0",
 	"developer": "TreehouseFalcon",
 	"description": "Know when a level has recall/replay available",
 	"tags": [
@@ -32,7 +32,7 @@
 		}
 	},
 	"dependencies": {
-		"geode.node-ids": ">=1.24.0-beta.1"
+		"geode.node-ids": ">=1.24.1"
 	},
 	"links": {
 		"source": "https://github.com/TreehouseFalcon/geode-replay-assist"
