@@ -483,13 +483,24 @@ void AvailableRecallsPopup::levelDownloadFinished(GJGameLevel* level) {
         level->m_levelID.value() == m_level->m_levelID.value() &&
         level->m_gauntletLevel == m_pendingGauntlet &&
         level->m_dailyID.value() == m_pendingTimedID;
-    auto gauntlet = m_pendingGauntletType;
-    restoreDownloadDelegate();
-    if (matches) {
-        openRecall(level, gauntlet);
-    } else {
+
+    if (!matches) {
+        restoreDownloadDelegate();
         geode::createQuickPopup("Recall unavailable", "Could not load the requested recall variant", "OK");
+        return;
     }
+
+    /*
+        On Android the downloader can call its delegate before
+        updateLevelRewards. Let the entire native handler finish
+        before constructing the level page.
+    */
+    geode::queueInMainThread([popup = WeakRef(this), level = Ref(level), gauntlet = m_pendingGauntletType] {
+        auto self = popup.lock();
+        if (!self || !self->getParent()) return;
+        self->restoreDownloadDelegate();
+        self->openRecall(level, gauntlet);
+    });
 }
 
 void AvailableRecallsPopup::levelDownloadFailed(int) {

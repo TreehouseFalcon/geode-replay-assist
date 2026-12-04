@@ -1,9 +1,13 @@
-# v1.0.0
+# v1.0.1
+
+- Fixes issue on Android where timed level variants would sometimes show incorrect progress on LevelInfoLayer despite game stats being correct **(no stat loss)** ([@yuchan](user:19480446))
+
+## v1.0.0
 
 First stable release!
 Please report any bugs to me through **Github Issues** linked on the mod page.
 
-- Update node-ids to 1.24.1
+- Updates node-ids to 1.24.1
 
 ## v0.4.0
 
@@ -12,7 +16,7 @@ Please report any bugs to me through **Github Issues** linked on the mod page.
 
 ## v0.3.2
 
-- Add showcase screenshot to mod description
+- Adds showcase screenshot to mod description
 
 ## v0.3.1
 
