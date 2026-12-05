@@ -31,6 +31,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: hiimjasmine00/release-geode-mod/publish@main
+      - uses: treehousefalcon/release-geode-mod/publish@main
         with:
           token: ${{ secrets.GEODE_INDEX_TOKEN }}
