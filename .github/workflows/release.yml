@@ -33,4 +33,4 @@ jobs:
 
       - uses: treehousefalcon/release-geode-mod/publish@main
         with:
-          token: ${{ secrets.GEODE_INDEX_TOKEN }}
+          geode_token: ${{ secrets.GEODE_INDEX_TOKEN }}
