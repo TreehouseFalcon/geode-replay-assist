@@ -17,4 +17,4 @@ Supported recall variants include:
 - [Erymanthus/RayDeeUx](user:1941705) for <cl>testing++</c>
 - [Koobi](user:8313718) for testing and <cy>waga</c>
 - [Every Rated Level spreadsheet](https://docs.google.com/spreadsheets/d/1BBx9X8IYBtr7dA5cWu_smM2XBkLZzCXy7TjeEWRgag0) contributors for keeping the data up to date
-- [@yuchan](user:19480446) for Android testing
+- [yuchan](user:19480446) for Android testing
