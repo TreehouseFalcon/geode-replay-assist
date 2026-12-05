@@ -17,9 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: hiimjasmine00/release-geode-mod@main
+      - uses: treehousefalcon/release-geode-mod@main
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GEODE_INDEX_TOKEN }}
           replace: false
           draft: false
           prerelease: false
