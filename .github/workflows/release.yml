@@ -19,7 +19,7 @@ jobs:
 
       - uses: treehousefalcon/release-geode-mod@main
         with:
-          token: ${{ secrets.GEODE_INDEX_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           replace: false
           draft: false
           prerelease: false
@@ -33,4 +33,4 @@ jobs:
 
       - uses: hiimjasmine00/release-geode-mod/publish@main
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GEODE_INDEX_TOKEN }}
