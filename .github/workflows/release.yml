@@ -33,5 +33,5 @@ jobs:
 
       - uses: treehousefalcon/release-geode-mod/publish@main
         with:
-          github_action: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           geode_token: ${{ secrets.GEODE_INDEX_TOKEN }}
