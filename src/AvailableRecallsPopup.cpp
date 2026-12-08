@@ -356,17 +356,12 @@ void AvailableRecallsPopup::loadOnlineRecall(CCMenuItemSpriteExtra* button) {
     std::string key = query->getKey();
 
     auto findLevel = [manager, levelID, key](bool searchFinished) -> GJGameLevel* {
-        auto hasCreator = [manager](GJGameLevel* level) {
-            int userID = level->m_userID.value();
-            if (level->m_accountID.value() <= 0 && manager->accountIDForUserID(userID) <= 0) return false;
-            if (level->m_creatorName.empty()) level->m_creatorName = manager->userNameForUserID(userID);
-            return !level->m_creatorName.empty();
-        };
         auto saved = manager->getSavedLevel(levelID);
-        if (saved && hasCreator(saved)) return saved;
+        if (saved) return saved;
+
         if (auto levels = manager->getStoredOnlineLevels(key.c_str())) {
             for (auto level : CCArrayExt<GJGameLevel*>(levels)) {
-                if (level->m_levelID.value() == levelID && (searchFinished || hasCreator(level))) return level;
+                if (level->m_levelID.value() == levelID && searchFinished) return level;
             }
         }
         return searchFinished ? saved : nullptr;
@@ -474,7 +469,7 @@ void AvailableRecallsPopup::openRecall(GJGameLevel* level, std::optional<Gauntle
         }
     }
 
-    CCDirector::sharedDirector()->pushScene(CCTransitionFade::create(0.5f, scene));
+    CCDirector::sharedDirector()->replaceScene(CCTransitionFade::create(0.5f, scene));
 }
 
 void AvailableRecallsPopup::levelDownloadFinished(GJGameLevel* level) {

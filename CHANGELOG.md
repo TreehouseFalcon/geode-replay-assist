@@ -1,4 +1,8 @@
-# v1.0.1
+# v1.0.2
+
+- Changes `pushScene` to `replaceScene` when opening a recall variant to prevent stacking
+
+## v1.0.1
 
 - Fixes issue on Android where timed level variants would sometimes show incorrect progress on LevelInfoLayer despite game stats being correct **(no stat loss)** ([yuchan](user:19480446))
 
