@@ -8,7 +8,7 @@
 	},
 	"id": "treehousefalcon.replay-recall-assist",
 	"name": "Replay Recall Assist",
-	"version": "v1.0.2-beta.1",
+	"version": "v1.0.2",
 	"developer": "TreehouseFalcon",
 	"description": "Know when a level has recall/replay available",
 	"tags": [
