@@ -1,6 +1,6 @@
-# v1.0.2
+# v1.0.2/v1.0.3
 
-- Fixes an issue where sometimes beating the most recent timed variant of a level would not save progress. If you run into an issue like this on a version >=1.0.2, please report it to me through Discord directly by joining the Geode SDK server.
+- Fixes an issue where sometimes beating the most recent timed variant of a level would not save progress ([herobrain100](user:20366502)). If you run into an issue like this on a version >=1.0.2, please report it to me through Discord directly by joining the Geode SDK server.
 - Changes `pushScene` to `replaceScene` when opening a recall variant to prevent stacking
 
 ## v1.0.1
