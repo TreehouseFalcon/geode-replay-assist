@@ -105,29 +105,22 @@ class $modify(RecallAssistTimedLevelManager, GameLevelManager) {
             #endif
                 bool pageIsWaiting = page && page->m_downloadStarted &&
                     page->m_downloadLevelID == timed.currentLevelRequestID;
-                int& activeID =
-                    timed.timedType == GJTimedLevelType::Daily ? m_activeDailyID
-                    : timed.timedType == GJTimedLevelType::Weekly ? m_activeWeeklyID
-                    : m_activeEventID;
-                int previousActiveID = activeID;
-                auto previousLevel = getSavedDailyLevel(previousActiveID);
-
-                // Forward the download only to the timed page waiting for it //
-                if (!pageIsWaiting) m_levelDownloadDelegate = nullptr;
-                GameLevelManager::handleIt(success, std::move(response), std::move(tag), type);
-
-                int timedID = activeID;
-                auto level = success ? getSavedDailyLevel(timedID) : nullptr;
-                if (!pageIsWaiting) {
-                    activeID = previousActiveID;
-                    if (!m_levelDownloadDelegate) {
-                        m_levelDownloadDelegate = delegate;
+                GJGameLevel* level = nullptr;
+                if (pageIsWaiting) {
+                    // Timed page needs this data, use the exact same path as native uses to prevent stat loss //
+                    GameLevelManager::handleIt(success, std::move(response), std::move(tag), type);
+                    level = success ? getSavedDailyLevel(getActiveDailyID(timed.timedType)) : nullptr;
+                } else {
+                    // Just fetching latest timed ID, kind of gross //
+                    removeDLFromActive(tag.c_str());
+                    auto end = response.find('#');
+                    if (success && end != std::string::npos) {
+                        level = GJGameLevel::create(responseToDict(response.substr(0, end), false), true);
                     }
                 }
 
-                bool cacheEntryChanged = timedID != previousActiveID || level != previousLevel;
-                bool matchesTimedID = level && level->m_dailyID.value() == timedID;
-                if (cacheEntryChanged && matchesTimedID && cacheTimedLevel(level, timedID, timed)) {
+                int timedID = level ? level->m_dailyID.value() : 0;
+                if (level && cacheTimedLevel(level, timedID, timed)) {
                     s_currentTimedIDs[static_cast<size_t>(timed.timedType)] = timedID;
                     log::info("found current timed level {} (ID={})", timedID, level->m_levelID.value());
                 }
