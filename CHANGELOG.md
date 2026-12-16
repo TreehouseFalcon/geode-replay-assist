@@ -1,11 +1,15 @@
-# v1.0.2/v1.0.3
+# v1.0.4
 
-- Fixes an issue where sometimes beating the most recent timed variant of a level would not save progress ([herobrain100](user:20366502)). If you run into an issue like this on a version >=1.0.2, please report it to me through Discord directly by joining the Geode SDK server.
+- Fixes an issue where a handful of levels removed from The Safe would present as playable. If you spend a key unlocking the recall, you are not able to load the level. If you've ran into this issue on one of these levels, your keys spent will be restored next time you launch the game with this update installed. **_Your save and standings on in-game leaderboards are still considered legitimate._** Credit to [yuchan] for reporting this issue.
+
+## v1.0.2/v1.0.3
+
+- Fixes an issue where sometimes beating the most recent timed variant of a level would not save progress ([herobrain100]). If you run into an issue like this on a version >=1.0.2, please report it to me through Discord directly by joining the Geode SDK server.
 - Changes `pushScene` to `replaceScene` when opening a recall variant to prevent stacking
 
 ## v1.0.1
 
-- Fixes issue on Android where timed level variants would sometimes show incorrect progress on LevelInfoLayer despite game stats being correct **(no stat loss)** ([yuchan](user:19480446))
+- Fixes issue on Android where timed level variants would sometimes show incorrect progress on LevelInfoLayer despite game stats being correct **(no stat loss)** ([yuchan])
 
 ## v1.0.0
 
@@ -16,7 +20,7 @@ Please report any bugs to me through **Github Issues** linked on the mod page.
 
 ## v0.4.0
 
-- Adds the ability to claim reward chests from all types of completed replay variants! ([@Krysutek](user:7944593))
+- Adds the ability to claim reward chests from all types of completed replay variants! ([Krysutek])
 - Fixes quick screen flash when opening a recall variant with a different background color than the current level
 
 ## v0.3.2
@@ -54,3 +58,7 @@ Please report any bugs to me through **Github Issues** linked on the mod page.
 ## v0.1.0
 
 - Initial release!
+
+[Krysutek]: user:7944593
+[yuchan]: user:19480446
+[herobrain100]: user:20366502

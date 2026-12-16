@@ -74,6 +74,9 @@ namespace Utils {
                 options.push_back({LevelCategory::Gauntlet, 0, gauntlet});
             }
         }
+        std::erase_if(options, [levelID](auto const& option) {
+            return NetUtils::isReplayIgnored(levelID, option.category);
+        });
         return options;
     }
 

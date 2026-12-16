@@ -27,6 +27,9 @@ inline const auto UNDISCOVERED_GAUNTLET_SPRITE = "island_new25_001.png";
 inline constexpr auto RECALL_SPREADSHEET_URL =
     "https://docs.google.com/spreadsheets/d/"
     "1BBx9X8IYBtr7dA5cWu_smM2XBkLZzCXy7TjeEWRgag0/gviz/tq";
+inline constexpr auto IGNORED_REPLAYS_URL =
+    "https://raw.githubusercontent.com/TreehouseFalcon/geode-replay-assist/"
+    "refs/heads/main/ignored_replays.json";
 
 inline constexpr auto CHAOS_GAUNTLET_KEY_POSSESSED = "19";
 inline constexpr auto DEMON_GAUNTLET_KEY_ITEM_ID = 5;

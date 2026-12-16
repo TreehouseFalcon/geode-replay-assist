@@ -20,6 +20,7 @@ using SafeRecallCache = std::unordered_map<int, std::vector<SafeRecallEntry>>;
 
 enum class InitialRecallLoad {
     Spreadsheet,
+    IgnoredReplays,
     Gauntlets,
     DailyVault,
     WeeklyVault,
@@ -45,6 +46,7 @@ int getFetchedCurrentTimedID(GJTimedLevelType type);
 void addTimedRecallEntry(SafeRecallEntry entry);
 SafeRecallCache const& getSafeRecallEntries();
 bool isSafeRecallDataLoaded();
+bool isReplayIgnored(int levelID, LevelCategory category, bool refundKeysOnly = false);
 std::optional<int> getTimedIDForLevel(int levelID, std::optional<LevelCategory> category = std::nullopt);
 
 }
