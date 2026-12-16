@@ -1,5 +1,5 @@
 [
-    { "type": "daily", "level_id": "27911548" },
-    { "type": "daily", "level_id": "34526077" },
-    { "type": "weekly", "level_id": "96949109" }
+    { "type": "daily", "level_id": "27911548", "refund_keys": true },
+    { "type": "daily", "level_id": "34526077", "refund_keys": true },
+    { "type": "weekly", "level_id": "96949109", "refund_keys": true }
 ]
