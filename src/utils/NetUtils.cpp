@@ -71,7 +71,7 @@ namespace {
             auto popup = ManagedPopup(createQuickPopup("Key Refund", fmt::format(
                 "You spent <cl>demon keys</c> unlocking <cy>{}</c> replay variant(s) that are <cr>not accessible</c>.\n"
                 "Because of this, you have received a refund for the <cy>{}</c> <cl>demon key(s)</c> that you spent.\n"
-                "Your Geometry Dash save and <cy>leaderboard</c> status is still legitimate. <cg>No further action is required.</c>"
+                "<cg>No further action is required.</c>"
             , queuedIgnoredCount, queuedRefundedKeysCount), "OK", nullptr, [mod](FLAlertLayer*, bool) {
                 mod->setSavedValue(REFUNDED_LEVELS_COUNT_VALUE, 0);
                 mod->setSavedValue(REFUNDED_KEYS_COUNT_VALUE, 0);
